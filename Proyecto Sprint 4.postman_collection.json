@@ -1,0 +1,247 @@
+{
+  "info": {
+    "_postman_id": "366edc10-e87e-4f0f-a01d-840d3bcf4baf",
+    "name": "Proyecto Sprint 4",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "57692167",
+    "_collection_link": "https://go.postman.co/collection/57692167-366edc10-e87e-4f0f-a01d-840d3bcf4baf?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Crear Nuevo Usuario 1",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstName\": \"Carla\",\r\n    \"phone\": \"+10005553535\",\r\n    \"address\": \"Calle Central 123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_url}}/api/v1/users",
+          "host": [
+            "{{Base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "users"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Crear Kit 1",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer \"b193a8d2-1285-49f4-8da2-e9bc722b4526\""
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"cardid\":1,\r\n    \"name\":\"Kit de prueba\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_url}}/api/v1/kits",
+          "host": [
+            "{{Base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "kits"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ingresar producto a kit",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "http",
+            "value": "Connection: close"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"productsList\": [\r\n        {\r\n            \"id\": 1,\r\n            \"quantity\": 1\r\n        }\r\n    ]\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_url}}/api/v1/kits/:id/products",
+          "host": [
+            "{{Base_url}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "kits",
+            ":id",
+            "products"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "7",
+              "disabled": true
+            }
+          ],
+          "variable": [
+            {
+              "key": "id",
+              "value": "7"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Order and Go",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"deliveryTime\": 9,\r\n    \"productsCount\": 4,\r\n    \"productsWeight\" = 5\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{Base_url}}/order-and-go/v1/delivery",
+          "host": [
+            "{{Base_url}}"
+          ],
+          "path": [
+            "order-and-go",
+            "v1",
+            "delivery"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Obtener Logs",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {\n    pm.response.to.have.status(200);\n});\n\npm.test(\"Response body contains log entries\", function () {\n    pm.expect(pm.response.text()).to.include(\"Server is listening at port\");\n});\n"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{Base_url}}/api/logs/main",
+          "host": [
+            "{{Base_url}}"
+          ],
+          "path": [
+            "api",
+            "logs",
+            "main"
+          ]
+        }
+      },
+      "response": [
+        {
+          "name": "Obtener Logs",
+          "originalRequest": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{Base_url}}/api/logs/secondary",
+              "host": [
+                "{{Base_url}}"
+              ],
+              "path": [
+                "api",
+                "logs",
+                "secondary"
+              ]
+            }
+          },
+          "status": "",
+          "code": 200,
+          "_postman_previewlanguage": "text",
+          "header": [
+            {
+              "key": "date",
+              "value": "Sun, 13 Sep 2026 19:07:02 GMT"
+            },
+            {
+              "key": "content-type",
+              "value": "text/plain; charset=utf-8"
+            },
+            {
+              "key": "content-length",
+              "value": "1943"
+            },
+            {
+              "key": "connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "content-security-policy",
+              "value": "frame-ancestors *"
+            },
+            {
+              "key": "etag",
+              "value": "W/\"797-77smiaipEgJ9P2Nx+DEv0klalDw\""
+            },
+            {
+              "key": "vary",
+              "value": "Origin, Accept"
+            },
+            {
+              "key": "x-powered-by",
+              "value": "Express"
+            }
+          ],
+          "cookie": [],
+          "body": "2026-09-13T18:45:08.219Z [INFO] [Almacén][everything-you-need]: \n    JSON ✅ | XML | SOAP\n    WHO_AM_I=everything-you-need | ROLE=warehouse\n\n2026-09-13T18:45:08.223Z [INFO] [Almacén][everything-you-need]: Server is listening at port 4021\n2026-09-13T18:45:08.635Z [INFO] [Almacén][food-city]: \n    JSON | XML ✅ | SOAP\n    WHO_AM_I=food-city | ROLE=warehouse\n\n2026-09-13T18:45:08.640Z [INFO] [Almacén][food-city]: Server is listening at port 4022\n2026-09-13T18:45:08.948Z [INFO] [Almacén][big-world]: \n    JSON | XML | SOAP ✅\n    WHO_AM_I=big-world | ROLE=warehouse\n\n2026-09-13T18:45:08.952Z [INFO] [Almacén][big-world]: Server is listening at port 4023\n2026-09-13T18:45:08.976Z [INFO] [Almacén][big-world]: [SOAP Client] Soap is listening at /big-world/wsdl\n2026-09-13T18:45:09.332Z [INFO] [Almacén][fresh-food]: \n    JSON ✅ | XML | SOAP\n    WHO_AM_I=fresh-food | ROLE=warehouse\n\n2026-09-13T18:45:09.335Z [INFO] [Almacén][fresh-food]: Server is listening at port 4024\n2026-09-13T18:45:09.638Z [INFO] [Courier][speedy]: \n    JSON ✅ | XML | SOAP\n    WHO_AM_I=speedy | ROLE=courier\n\n2026-09-13T18:45:09.642Z [INFO] [Courier][speedy]: Server is listening at port 4031\n2026-09-13T18:45:09.946Z [INFO] [Courier][fast-delivery]: \n    JSON | XML ✅ | SOAP\n    WHO_AM_I=fast-delivery | ROLE=courier\n\n2026-09-13T18:45:09.949Z [INFO] [Courier][fast-delivery]: Server is listening at port 4032\n2026-09-13T18:45:10.242Z [INFO] [Courier][food-service]: \n    JSON | XML | SOAP ✅\n    WHO_AM_I=food-service | ROLE=courier\n\n2026-09-13T18:45:10.245Z [INFO] [Courier][food-service]: Server is listening at port 4033\n2026-09-13T18:45:10.274Z [INFO] [Courier][food-service]: [SOAP Client] Soap is listening at /food-service/wsdl\n2026-09-13T18:45:10.457Z [INFO] [Courier][order-and-go]: \n    JSON ✅ | XML | SOAP\n    WHO_AM_I=order-and-go | ROLE=courier\n\n2026-09-13T18:45:10.462Z [INFO] [Courier][order-and-go]: Server is listening at port 4034\n"
+        }
+      ]
+    },
+    {
+      "name": "New Request",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
